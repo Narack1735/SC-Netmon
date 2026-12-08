@@ -1,206 +1,248 @@
-[README.txt](https://github.com/user-attachments/files/36019886/README.txt)
-SC NetMon
-=========
+# SC NetMon
 
-A companion for Star Citizen on Linux and Windows:
+**A cockpit companion for Star Citizen on Linux and Windows:** a live status window, a refinery
+calculator, a blueprint tracker, and an OpenDeck plugin that turns your Stream Deck into a
+ship's control panel.
 
-* a **cockpit window**: character vitals, ship, flight, shields and hull, warning lights,
-  threat level, resources at your location, session log, earnings and trip computer;
-* an **OpenDeck plugin**: drawn status keys, ship-function keys that press your own game
-  bindings, and automatic page switching for what you're doing.
+![The SC NetMon window in a MISC Prospector](docs/images/window-ship.png)
 
-It reads the game's own local telemetry service on 127.0.0.1:2942. It never talks to CIG's
-servers, and the only thing it ever sends is the keyboard binding of a deck key you press
-yourself (no automation: nothing is pressed for you).
+SC NetMon reads the game's own **local telemetry service** (`127.0.0.1:2942`) and its log files.
+It is **read-only**: it never talks to CIG's servers, never automates anything, and the only
+input it ever sends to the game is the key binding of a deck key **you press yourself**.
 
+---
 
-1. Install and run it
---------------------
+## Contents
+
+- [What it does](#what-it-does)
+  - [Cockpit window](#cockpit-window)
+  - [Refinery calculator](#refinery-calculator)
+  - [Blueprints](#blueprints)
+  - [OpenDeck plugin](#opendeck-plugin)
+  - [Ready-made deck pages and automatic switching](#ready-made-deck-pages-and-automatic-switching)
+- [Install](#install)
+- [Setting up Auto profile by hand](#setting-up-auto-profile-by-hand)
+- [Notes](#notes)
+- [Credits](#credits)
+
+---
+
+## What it does
+
+### Cockpit window
+
+The window waits for the game and connects by itself. It rearranges itself for what you're
+doing: in a ship you get flight, shields and power; on foot you get your body, vitals and the
+environment.
+
+| In a ship | On foot |
+|:---:|:---:|
+| ![Ship view](docs/images/window-ship.png) | ![On foot view](docs/images/window-on-foot.png) |
+
+- **Threat level** (Calm / Alert / Danger) from warning lights, shields, hull and health. A tone
+  plays only when it rises, and a hazard stripe shows under the top bar.
+- **Time left** for hydrogen, oxygen and body temperature while they're running down.
+- **Voice callouts**: a calm ship-computer voice ("Missile lock", "Rear shields down", "Oxygen
+  low", "Quantum drive ready", "Check altitude"…). Radiation ticks like a Geiger counter. One
+  **Sound** pill turns everything on or off and picks the kinds of callout you hear.
+- **Flight**: speed, heading, altitude, radar altitude, climb rate, air density, and a warning
+  when you're too low and too fast.
+- **Shields and hull** with labelled faces, a power panel, warning lights, and fuel strips.
+- **Quantum**: destination, ETA, spool, master mode, plus a trip log (distance, flights, jumps).
+- **Resources here**: what the harvestable map lists where you are (ship mining, hand mining,
+  salvage), with the best refinery for each ore. **Map** opens the map at that place in its own
+  window.
+- **Server and performance**: ping, packet loss, server FPS and hitches, your FPS, GPU and VRAM.
+- **Session**: wallet, earnings, aUEC per hour and recent events, with a summary saved when you
+  log off.
+- **Auto size**: the window fits its height to the panels.
+
+> Location, contracts, quantum, shields, master mode and performance come from the game's
+> **5.0** telemetry. On LIVE 4.10 those panels stay empty or are worked out from other data.
+
+### Refinery calculator
+
+Plan a refinery job, compare every method, and start a countdown. The **Refinery** pill opens it.
+
+![The Refinery view](docs/images/refinery.png)
+
+- Picks the station from where you are (or where you're quantum travelling to).
+- Compares all nine methods by time, cost, yield and profit, with *Fastest*, *Cheapest*,
+  *Best yield* and *Best profit* badges, and a per-ore breakdown.
+- Station bonuses for every ore and the best stations for your batch.
+- Live prices from UEX Corp (cached for an hour), or a built-in snapshot.
+- Job countdowns that keep running in the main window, plus a "Job completed at refinery"
+  callout.
+- The engine is checked against **1,331 in-game observations** in the test suite.
+
+### Blueprints
+
+Every crafting blueprint you've been rewarded, kept for good. The **Blueprints** pill opens it.
+
+![The Blueprints view](docs/images/blueprints.png)
+
+- Read from your **LIVE** `Game.log` and `logbackups`, then watched while you play: a new reward
+  shows up within seconds.
+- Saved in SC NetMon's own list, so nothing is lost when the game deletes old logs.
+- Browse by group and type with owned / total counts, or search everything at once.
+- **Missing** shows what you don't have yet. Mark one with **I own this**, or tick several and
+  **Add selected**, with an optional month and year.
+- Each blueprint shows **what it takes to craft**, slot by slot (mineral and SCU, or item and
+  count), and the craft time.
+- **Receivable only** (the default) limits the lists to blueprints the game actually rewards.
+- **Export / import** your list as JSON, to move it to another PC or keep a backup.
+
+The catalog (about 1,700 blueprints, 844 receivable) is generated from the game's data files, so
+new blueprints are known as soon as the data is regenerated for a patch.
+
+### OpenDeck plugin
+
+Drawn status keys and ship-function keys for [OpenDeck](https://github.com/nekename/OpenDeck)
+(Stream Deck and compatible decks). Function keys press **your own game bindings** and light up
+with the ship's real state: gear, VTOL, lights, doors, locks, master mode and more.
+
+![Function keys in the four deck styles](docs/images/deck-keys-buttons.png)
+
+Eight grouped actions cover everything:
+
+| Action | What it does |
+|---|---|
+| **Ship function** | About 100 functions: power, flight, combat, shields, missiles, mining, salvage, tractor beam, turret and ground vehicles |
+| **On-foot function** | mobiGlas, map, inventory, flashlight, helmet, weapons, stances, quick-select… |
+| **Ship status** | Fuel, warning lights (RADR, MISL, HIT, PWR, COOL…) |
+| **Character** | Health, oxygen, food, water, body temperature, outside temperature, radiation, air |
+| **Game info** | Threat, quantum, contract, location, wallet |
+| **Connection** | Link, network, performance graphs and gauges |
+| **Auto profile** | Switches pages for what you're doing (see below) |
+| **Profile switch** | Jumps to one of your pages |
+
+Four **deck styles** (Industrial, Cockpit steel, Glass HUD, Retro CRT) apply to all keys at once
+from the **Deck** pill. Any single key can keep its own style.
+
+![Status keys in the four deck styles](docs/images/deck-keys-info.png)
+
+![Character and environment keys](docs/images/deck-keys-vitals.png)
+
+Function keys the game leaves without a keyboard key show **UNBOUND** until you bind one in the
+game's Controls. New bindings are picked up by themselves.
+
+### Ready-made deck pages and automatic switching
+
+The **Deck** pill (with OpenDeck closed) builds ready-made pages: **Startup, Flight, Combat,
+Mining, Salvage, Turret, On foot and Ground**, laid out for 15-key and 32-key decks. It can also
+set the **Auto profile** rules that switch between them: a startup page when you sit in a cold
+ship, flight after takeoff, combat when you're shot at, on foot when you get up. It never
+changes your existing pages, and your old rules are saved as a `.bak` file.
+
+![The 32-key page layouts](docs/images/deck-pages-32key.png)
+
+---
+
+## Install
+
+Download the package for your system from this repository:
+[`sc-netmon-linux-x86_64.tar.gz`](sc-netmon-linux-x86_64.tar.gz) or
+[`sc-netmon-windows.zip`](sc-netmon-windows.zip).
+
 **Linux:** unpack `sc-netmon-linux-x86_64.tar.gz` and run `./install.sh` inside it (no root
-needed). It installs the program, a "SC NetMon" entry in your application menu, a
-`sc-netmon` command, and the OpenDeck plugin if OpenDeck is set up. Start it from the menu or
-with `sc-netmon --app`. `./uninstall.sh` removes it again (your settings and sessions stay).
-This build needs a recent glibc (the installer checks and tells you); on older systems,
-build from source (section 6).
+needed). It installs the program, a menu entry, a `sc-netmon` command, and the OpenDeck plugin
+if OpenDeck has been run once. `./uninstall.sh` removes it (your settings and sessions stay).
+This build needs a recent glibc (2.43 or newer); the installer checks.
 
-**Windows:** double-click `sc-netmon.exe` (or run `sc-netmon.exe --app`).
+**Windows:** unpack `sc-netmon-windows.zip` and double-click `sc-netmon.exe`. To install the
+OpenDeck plugin:
 
-The first time, it turns on the game's telemetry for you, and a banner says so (with Undo):
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\install_opendeck.ps1
+```
 
-* Windows: it sets the user environment variable `GRPC_CLIENT_SERVER_ENABLED=true`.
-* Linux: it adds the same setting to the game's Wine prefix (`user.reg`, found from the
-  running game or `~/Games/star-citizen`). It only edits the file while that prefix's Wine is
-  closed, and keeps a backup as `user.reg.sc-netmon.bak`; if the game is open, it waits and
-  asks you to close it.
+**Turning on the game's telemetry.** On its first start SC NetMon does this for you and shows a
+banner (with Undo):
 
-Then fully close the RSI Launcher (including its tray icon) and the game, and start them
-again so they pick the setting up. That's the only setup step.
+- **Windows:** sets the user environment variable `GRPC_CLIENT_SERVER_ENABLED=true`.
+- **Linux:** adds the same setting to the game's Wine prefix (`user.reg`, found from the running
+  game or `~/Games/star-citizen`). It only edits the file while that prefix's Wine is closed, and
+  keeps a backup as `user.reg.sc-netmon.bak`.
 
-If the game is running but the window says its telemetry isn't on, the game was started
-before the setting existed: restart the launcher and the game.
+Then fully close the RSI Launcher (including its tray icon) and the game, and start them again.
+That's the only setup step. Restart OpenDeck after installing the plugin, and look for the
+**SC NetMon** category.
 
+> Auto profile and Profile switch need OpenDeck, because Elgato's Stream Deck app only lets a
+> plugin switch to profiles bundled with it. All other keys work in both.
 
-2. The cockpit window
----------------------
-The window waits for the game and connects by itself. Highlights:
+---
 
-* **Threat** (Calm / Alert / Danger) in the top bar, with a tone only when it rises; low
-  oxygen beeps; radiation ticks like a Geiger counter. The "Sound" pill mutes all of it.
-* **Time left** for hydrogen, oxygen and body temperature when they're running down.
-* **Resources here**: in a mining or salvage ship, a mining ground vehicle, or on foot, the
-  card shows what the harvestable map lists for your location, exactly as the map shows it.
-  On game builds that don't report your location (LIVE 4.10), pick it from the list once;
-  it's remembered. "Map" opens the harvestable map at that place.
-* **Voice callouts**: a calm ship-computer voice says what happened ("Missile lock", "Rear
-  shields down", "Oxygen low", "Entering armistice zone", "Quantum drive ready" ...) instead
-  of a tone where there's a line. The "Voice" pill sets volume and which kinds of callout
-  you hear; the "Sound" pill mutes everything.
-* **Quantum**: the jump in progress (destination, progress, ETA, spool; 5.0) and the trip log
-  (distance, flights, jumps, last jump).
-* **Server and performance** (5.0): ping, packet loss, server FPS and hitches, your FPS, GPU
-  and VRAM, shard, with a one-minute ping graph and a warning when the server struggles.
-* **Shields**: faces are labelled on the ring. The game doesn't say which face is which, so
-  after a hit from a known side, check "Last hit" and set the face in "Face map"; the shield
-  face deck keys and "Rear shields down" style warnings follow it.
-* **Session** card: wallet, earnings and aUEC per hour, and recent events. When you log off
-  (or close the window) a summary is shown and saved.
-* **Trip** card: distance, flights, quantum jumps and hydrogen used.
-* **Deck builder** (top bar): makes ready-made OpenDeck pages; see section 4.
+## Setting up Auto profile by hand
 
+1. Make one OpenDeck page per situation (for example Startup, Flight, Combat) and place your keys.
+2. Put the **Auto profile** key on any page and open its settings.
+3. Add rules with **Add rule**. They're checked **top to bottom** and the first match wins:
 
-3. The OpenDeck plugin
-----------------------
-Install OpenDeck first. Then install the plugin:
+   | # | When | Page | Why here |
+   |---|---|---|---|
+   | 1 | In combat | Combat | A fight always wins |
+   | 2 | In a turret | Turret | |
+   | 3 | Ground vehicle | Ground | |
+   | 4 | On foot | On foot | |
+   | 5 | Ship powered off | Startup | Sitting down in a cold ship |
+   | 6 | Taking off | Flight | Leaving the pad |
+   | 7 | Landed | Startup | Back on the pad |
+   | 8 | Pilot seat + role *Mining* | Mining | Prospector, MOLE, ROC, Golem |
+   | 9 | Pilot seat + role *Salvage* | Salvage | Vulture, Fortune, Reclaimer |
+   | 10 | Pilot seat | Flight | Everything else in the pilot seat |
 
-* **Windows**, from the unpacked folder:
+How it behaves:
 
-      powershell -ExecutionPolicy Bypass -File tools\install_opendeck.ps1
-
-* **Linux**: `./install.sh` in the package does it for you (OpenDeck must have been run once).
-  From a source checkout after building: `tools/install_opendeck.sh`.
-
-Restart OpenDeck and look for the "SC NetMon" category. Keys include Auto profile, Profile
-switch, Power, Ship function (79 functions: flight, combat, mining, salvage, tractor beam,
-turret), Vital, Fuel, Landing gear, Warning light, Environment, Threat level, Quantum,
-Contract, Location, Wallet, Resources, Performance (ping, loss, server/client FPS, GPU/VRAM,
-shard or a network summary, with one-minute graphs; 5.0) and Link.
-
-Ship-function keys use your game key bindings. Functions the game leaves without a keyboard
-key show "UNBOUND" until you bind one in the game's Controls options; the deck picks up new
-bindings by itself.
-
-Auto profile and the Profile switch key need OpenDeck: Elgato's Stream Deck app only lets a
-plugin switch to profiles bundled with it. All other keys also work in Elgato's app.
-
-
-4. Automatic page switching (Auto profile)
-------------------------------------------
-The Auto profile key switches your deck to the right page for what you're doing: a startup
-page when you sit in a cold ship, a flight page after takeoff, a combat page when you're
-shot at, and so on.
-
-**Quick way:** in the cockpit window, click "Deck builder" (with OpenDeck closed), tick the
-pages you want and "Also set the Auto profile rules". It makes the pages with the keys
-already placed, and rules like the ones below to switch between them. It never changes your
-existing pages, and your old rules are kept as a .bak file.
-
-**By hand:**
-
-1. Make one OpenDeck page (profile) per situation, for example Startup, Flight and Combat,
-   and put the keys you want on each.
-2. Put the "Auto profile" key (SC NetMon category) on any page, and open its settings.
-3. Click "Add rule" for each line below, choosing "When" and the "Profile" to show.
-   Rules are checked **top to bottom** and the first match wins, so the order matters:
-
-   | # | When             | Profile | Why it's in this position                          |
-   |---|------------------|---------|----------------------------------------------------|
-   | 1 | In combat        | Combat  | First, so a fight always wins over everything else |
-   | 2 | Ship powered off | Startup | Sitting down in a cold ship opens the startup keys |
-   | 3 | Taking off       | Flight  | Leaving the pad switches to flight                 |
-   | 4 | Landed           | Startup | Back on the pad: shutdown keys                     |
-   | 5 | Pilot seat       | Flight  | Everything else in the pilot seat                  |
-
-   Optional extras, placed above "Pilot seat":
-
-   | When                                | Profile | Ships                    |
-   |-------------------------------------|---------|--------------------------|
-   | In a turret                         | Turret  |                          |
-   | Pilot seat + Ship role Light Mining | Mining  | Prospector, ROC, Golem   |
-   | Pilot seat + Ship role Medium Mining| Mining  | MOLE                     |
-   | Pilot seat + Ship role Light Salvage| Salvage | Vulture, Fortune         |
-   | Pilot seat + Ship role Heavy Salvage| Salvage | Reclaimer                |
-   | Landing approach                    | a landing page |                   |
-
-   Ship career and Ship role are optional filters on each rule; leave them on "any" for
-   rules that should apply in every ship.
-4. "No telemetry for 10 s" (top of the settings) chooses the page used when the game isn't
-   sending data; Default is fine.
-
-**How it behaves:**
-
-* It only switches when your situation changes and has held for a second, so it never
-  fights you. A page you pick by hand with an SC NetMon "Profile switch" key stays until
-  your situation changes again. Use these keys rather than other plugins' profile keys:
+- It switches only when your situation changes and has held for a second. A page you pick by
+  hand stays until your situation changes again.
+- Use SC NetMon's **Profile switch** key rather than other plugins' profile keys, because
   OpenDeck lets only one plugin switch pages at a time.
-* "In combat" turns on with RADR, MISL or HIT warnings, shields or hull dropping, or your
-  own guns firing, and stays on for 20 s after the last sign.
-* "Taking off" means: power on, landed in the last minute, now climbing faster than about
-  2 m/s and below about 1 km. It ends above 1 km or after you stop climbing for 5 s.
-* Mining, salvage, scanning, missile, refuel and quantum modes, master mode (NAV / SCM),
-  "In armistice zone", location, contracts and crime stat come from the game's 5.0
-  telemetry; on LIVE 4.10 they stay empty, and quantum is worked out from speed instead.
-* Press the Auto profile key to pause or resume switching.
-* After you pick the same page by hand three times in the same situation, the Auto key
-  shows "rule idea": open its settings to add that rule with one click.
+- **In combat** turns on with RADR / MISL / HIT warnings, shields or hull dropping, or your own
+  guns firing, and stays on for 20 s after the last sign.
+- Press the Auto profile key to pause or resume switching.
+- After you pick the same page by hand three times in the same situation, the key shows
+  **rule idea**: one click in its settings adds that rule.
 
+---
 
-5. Notes
---------
-* Key presses go to the focused window, like a real keyboard: keep the game focused.
-* Key bindings: defaults are built in; your rebinds are read from the game's
-  `user/client/0/Profiles/default/actionmaps.xml` automatically.
-* After a game patch, the window says so; ship names and roles come from your game-data
-  export and can be rebuilt with the "Rebuild names" button.
+## Notes
+
+- Key presses go to the focused window, like a real keyboard: keep the game focused.
+- Your rebinds are read from the game's `actionmaps.xml` automatically. Defaults are built in.
+- After a game patch the window says so, and names can be rebuilt with **Rebuild names**.
 
 **Linux**
 
-* Key presses use a virtual keyboard on `/dev/uinput`; your user needs write access to it.
-  If it doesn't have it, `./install.sh` prints the one command (a udev rule, needs your
-  password) that allows it; everything else works without it.
-* Files: settings `~/.config/sc-netmon`, sessions `~/.local/share/sc-netmon/sessions`,
-  ship pictures `~/.cache/sc-netmon`.
-* Sounds play with PipeWire's `pw-play` (or `aplay`).
+- Key presses use a virtual keyboard on `/dev/uinput`. If your user can't write to it,
+  `./install.sh` prints the one udev-rule command that allows it.
+- The map window needs WebKitGTK 4.1 (`libwebkit2gtk-4.1-0`, already on most desktops).
+  Without it, the map opens in your browser.
+- Sounds play with PipeWire's `pw-play` (or `aplay`).
+- Files: settings in `~/.config/sc-netmon`, sessions in `~/.local/share/sc-netmon/sessions`,
+  cache in `~/.cache/sc-netmon`.
 
 **Windows**
 
-* If you run Star Citizen as administrator, OpenDeck must run as administrator too, or
-  Windows blocks the key presses (a Windows rule for elevated windows).
-* The program isn't code-signed, so SmartScreen may warn the first time you run it.
-* Files: settings `%APPDATA%\sc-netmon`, sessions `%LOCALAPPDATA%\sc-netmon\sessions`,
-  ship pictures `%LOCALAPPDATA%\sc-netmon\cache`.
-* The game is found from the running StarCitizen.exe; if it isn't running, the default
-  `C:\Program Files\Roberts Space Industries\StarCitizen\LIVE` is used.
+- If you run Star Citizen as administrator, run OpenDeck as administrator too, or Windows
+  blocks the key presses.
+- The program isn't code-signed, so SmartScreen may warn the first time.
+- The map window uses WebView2 (part of Windows 10 and 11).
+- Files: settings in `%APPDATA%\sc-netmon`, sessions and cache in `%LOCALAPPDATA%\sc-netmon`.
 
+---
 
-Credits
--------
-* Voice callouts: Piper text-to-speech (https://github.com/rhasspy/piper), voice "Alba"
-  (en_GB-alba-medium), trained on a dataset from the University of Edinburgh
-  (https://datashare.ed.ac.uk/handle/10283/3270), licensed CC BY 4.0. Generated with
-  tools/gen_voice.py.
-* Ship pictures: scorg.tools, used with permission.
+## Credits
 
+- **Voice callouts:** [Piper](https://github.com/rhasspy/piper) text-to-speech, voice "Alba"
+  (en_GB-alba-medium), trained on a [University of Edinburgh dataset](https://datashare.ed.ac.uk/handle/10283/3270),
+  licensed CC BY 4.0.
+- **Ship pictures:** renders by Star-Destroyer at [scorg.tools](https://scorg.tools), used with
+  permission.
+- **Prices:** [UEX Corp](https://uexcorp.space), community-reported averages, fetched at most
+  once an hour.
+- **Refinery data and engine:** the SC Refinery Calculator handoff (data as of 2026-11-17, every
+  constant checked against 1,331 in-game observations).
 
-6. Building from source
------------------------
-Rust (stable) is needed; `protoc` is not.
-
-    python3 -I tools/gen_resources.py ../harvestables_report   # resource table from the map
-    cargo build --release
-    cargo test --release
-    tools/install_opendeck.sh                                   # Linux plugin
-    tools/package_linux.sh                                      # dist/sc-netmon-linux-x86_64.tar.gz
-    tools/package_windows.sh                                    # dist/sc-netmon-windows.zip
-
-The Windows package is cross-compiled from Linux (`rustup target add
-x86_64-pc-windows-gnu` and mingw-w64).
+SC NetMon is a fan-made tool and isn't affiliated with Cloud Imperium Games. Star Citizen® is a
+registered trademark of Cloud Imperium Rights LLC.
