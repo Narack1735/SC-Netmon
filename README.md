@@ -16,6 +16,7 @@ input it ever sends to the game is the key binding of a deck key **you press you
 
 - [What it does](#what-it-does)
   - [Cockpit window](#cockpit-window)
+  - [Harvestable resource map](#harvestable-resource-map)
   - [Refinery calculator](#refinery-calculator)
   - [Blueprints](#blueprints)
   - [OpenDeck plugin](#opendeck-plugin)
@@ -59,6 +60,26 @@ environment.
 
 > Location, contracts, quantum, shields, master mode and performance come from the game's
 > **5.0** telemetry. On LIVE 4.10 those panels stay empty or are worked out from other data.
+
+### Harvestable resource map
+
+A 3D map of the Stanton, Pyro and Nyx systems showing **what can be harvested where**: every
+planet, moon, asteroid belt, Lagrange point, mining base and station, with its resources. It
+opens in SC NetMon's own map window.
+
+![The harvestable map at Daymar](docs/images/harvestable-map.png)
+
+- Each place lists its resources by how you'd gather them: **ship mining**, **ground vehicle
+  mining**, **hand mining**, **plants and surface items**, and **salvage**. Each comes with its
+  share of the rocks or deposits there.
+- **Find a resource** searches every system at once and shows where it can be found.
+- Clicking a refinery station shows its bonuses for each ore, from the same data as the
+  Refinery calculator.
+- The **Map** button on the window's Resources card opens the map at your current location.
+  `sc-netmon --map <place>` does the same from a terminal.
+- Orbit, pan and zoom freely, double-click to focus a body, and switch systems from the top bar.
+
+The resource data comes from the game's own files and is regenerated after each patch.
 
 ### Refinery calculator
 
@@ -241,8 +262,9 @@ How it behaves:
   permission.
 - **Prices:** [UEX Corp](https://uexcorp.space), community-reported averages, fetched at most
   once an hour.
-- **Refinery data and engine:** the SC Refinery Calculator handoff (data as of 2026-11-17, every
-  constant checked against 1,331 in-game observations).
+- **Refinery data and engine:** research and development by
+  [Narack1735](https://github.com/Narack1735) (data as of 2026-11-17, every constant checked
+  against 1,331 in-game observations).
 
 SC NetMon is a fan-made tool and isn't affiliated with Cloud Imperium Games. Star Citizen® is a
 registered trademark of Cloud Imperium Rights LLC.
