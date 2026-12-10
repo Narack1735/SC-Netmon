@@ -20,6 +20,7 @@ input it ever sends to the game is the key binding of a deck key **you press you
   - [Refinery calculator](#refinery-calculator)
   - [Blueprints](#blueprints)
   - [OpenDeck plugin](#opendeck-plugin)
+  - [Dials and touch strip (Stream Deck + and + XL)](#dials-and-touch-strip-stream-deck--and--xl)
   - [Ready-made deck pages and automatic switching](#ready-made-deck-pages-and-automatic-switching)
 - [Install](#install)
 - [Setting up Auto profile by hand](#setting-up-auto-profile-by-hand)
@@ -61,8 +62,13 @@ environment.
   salvage), with the best refinery for each ore. **Map** opens the map at that place in its own
   window.
 - **Server and performance**: ping, packet loss, server FPS and hitches, your FPS, GPU and VRAM.
-- **Session**: wallet, earnings, aUEC per hour and recent events, with a summary saved when you
-  log off.
+- **Session**: wallet, earnings, aUEC per hour and recent events. Two seconds after you close
+  the game, a **session summary** opens: time, earnings and aUEC per hour, wallet and fuel graphs
+  over the session, and how long you spent (and earned) on foot, flying, in quantum, in combat,
+  mining and salvaging. Money paid after the work (selling ore) counts for that work. The
+  summary is saved with the session.
+
+![The session summary](docs/images/session-summary.png)
 - **Auto size**: the window fits its height to the panels.
 
 > Location, contracts, quantum, shields, master mode and performance come from the game's
@@ -163,7 +169,7 @@ Eight grouped actions cover everything:
 | **On-foot function** | mobiGlas, map, inventory, flashlight, helmet, weapons, stances, quick-select, accept / reject… |
 | **Ship status** | Fuel, warning lights (RADR, MISL, HIT, PWR, COOL…) |
 | **Character** | Health, oxygen, food, water, body temperature, outside temperature, radiation, air |
-| **Game info** | Threat, quantum, contract, location, wallet |
+| **Game info** | Threat, quantum, contract, location (blinks when you enter or leave armistice or your crime stat changes), wallet |
 | **Connection** | Link, network, performance graphs and gauges |
 | **Auto profile** | Switches pages for what you're doing (see below) |
 | **Profile switch** | Jumps to one of your pages |
@@ -186,16 +192,42 @@ keys **blink** at 15 % or less, like the window.
 Function keys the game leaves without a keyboard key show **UNBOUND** until you bind one in the
 game's Controls. New bindings are picked up by themselves.
 
+### Dials and touch strip (Stream Deck + and + XL)
+
+Two dial actions for decks with dials:
+
+- **Ship dial**: each click taps your own game key once (power distribution, mining laser power,
+  beam spacing, salvage modifiers, zoom, convergence, decoy burst, armed missiles, targets, turret,
+  limiter, zeroing…), and pressing the dial sends a second key. Fast spins are capped, so the game
+  never keeps turning after you stop.
+- **Readout dial**: live values on the touch strip, sending nothing to the game: fuel, flight,
+  defence (shields as a ring of faces, decoys, noise), vitals and needs, and **travel**, which
+  follows what you're doing: quantum travel (ETA, destination, spool), landing assist (radar
+  altitude, sink rate against a safe rate, gear) when you're low, speed otherwise.
+
+The strip is drawn in the deck style, blinks red at low levels or when you sink too fast, and
+shows **TAKING HITS**, **MISSILE** or **LOCKED ON** over the dials they concern. Values the game
+doesn't report (power pips, laser power) are never guessed: the strip shows the function and your
+last step.
+
+![Touch strip presets](docs/images/strip-presets.png)
+
+![Travel, landing and combat warnings on the strip](docs/images/strip-travel-landing-combat.png)
+
 ### Ready-made deck pages and automatic switching
 
 The **Deck** pill (with OpenDeck closed) builds ready-made pages: **Startup, Flight, Combat,
-Missiles, Mining, Salvage, Turret, On foot and Ground**, laid out for 15-key and 32-key decks. It
+Missiles, Mining, Salvage, Turret, On foot and Ground**, laid out for 15-key, 32-key, Stream Deck +
+(8 keys, 4 dials) and + XL (36 keys, 6 dials) decks, dials included. With two decks, pick which
+ones to build on; pages get the same names on every deck so they switch together. It
 can also set the **Auto profile** rules that switch between them: a startup page when you sit in a
 cold ship, flight after takeoff (also from a station pad), combat when you're shot at, missiles
 when you switch to missile mode (5.0), on foot when you get up. It never
 changes your existing pages, and your old rules are saved as a `.bak` file.
 
 ![The 32-key page layouts](docs/images/deck-pages-32key.png)
+
+![The Stream Deck + XL pages with their dials](docs/images/deck-pages-plusxl.png)
 
 ---
 
@@ -208,8 +240,9 @@ Download the package for your system from this repository:
 **Linux:** unpack `star-panel-linux-x86_64.tar.gz` and run `./install.sh` inside it (no root
 needed). It installs the program, a menu entry, a `star-panel` command, and the OpenDeck plugin
 if OpenDeck has been run once. `./uninstall.sh` removes it (your settings and sessions stay).
-This build needs a recent glibc; the installer checks. On older systems,
-[build from source](#building-from-source).
+Runs on Ubuntu 24.04 and newer (and other distributions with glibc 2.39 or newer); the
+installer checks. The harvestable map window also needs WebKitGTK 4.1
+(`sudo apt install libwebkit2gtk-4.1-0`; without it the map opens in your browser). 
 
 **Windows:** unpack `star-panel-windows.zip` and double-click `star-panel.exe`. To install the
 OpenDeck plugin:
