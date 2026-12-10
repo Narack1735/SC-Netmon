@@ -40,15 +40,22 @@ environment.
 |:---:|:---:|
 | ![Ship view](docs/images/window-ship.png) | ![On foot view](docs/images/window-on-foot.png) |
 
+- **Body**: health and heart rate, with **oxygen, body temperature, food and water** as gauges
+  either side of your character.
 - **Threat level** (Calm / Alert / Danger) from warning lights, shields, hull and health. A tone
   plays only when it rises, and a hazard stripe shows under the top bar.
-- **Time left** for hydrogen, oxygen and body temperature while they're running down.
+- **Time left** for hydrogen, oxygen and body temperature while they're running down. Food, water,
+  hydrogen and quantum fuel bars **flash** once they're at 15 % or less.
 - **Voice callouts**: a calm ship-computer voice ("Missile lock", "Rear shields down", "Oxygen
-  low", "Quantum drive ready", "Check altitude"…). Radiation ticks like a Geiger counter. One
-  **Sound** pill turns everything on or off and picks the kinds of callout you hear.
-- **Flight**: speed, heading, altitude, radar altitude, climb rate, air density, and a warning
+  low", "Quantum drive ready", "Check altitude", "Terrain"…). Radiation ticks like a Geiger
+  counter. One **Sound** pill turns everything on or off and picks the kinds of callout you hear.
+- **Radar altitude callouts** on the way down: "Five hundred", "Four hundred" … "Ten", "Five",
+  each said once per descent (their own category in the Sound settings).
+- **Flight**: speed, heading, altitude, radar altitude, climb rate, air density, a **Landed /
+  Space / Airborne** status that also works at station pads and in orbit, and a "Terrain" warning
   when you're too low and too fast.
-- **Shields and hull** with labelled faces, a power panel, warning lights, and fuel strips.
+- **Shields and hull**: the shield ring is drawn as you see it in game (front at the top, rear at
+  the bottom, left and right at the sides), plus a power panel, warning lights and fuel strips.
 - **Quantum**: destination, ETA, spool, master mode, plus a trip log (distance, flights, jumps).
 - **Resources here**: what the harvestable map lists where you are (ship mining, hand mining,
   salvage), with the best refinery for each ore. **Map** opens the map at that place in its own
@@ -116,6 +123,30 @@ Every crafting blueprint you've been rewarded, kept for good. The **Blueprints**
 The catalog (about 1,700 blueprints, 844 receivable) is generated from the game's data files, so
 new blueprints are known as soon as the data is regenerated for a patch.
 
+#### Which missions give a blueprint
+
+**Missions (n)** on a blueprint lists every mission that can reward it, best paying first. Pick
+one for the full mission card:
+
+![The missions that reward a blueprint, and a mission card](docs/images/blueprint-missions.png)
+
+- The mission's **real brief**, with places the game fills in at runtime shown as `[LOCATION]`,
+  `[ITEM]` and so on, and the game's own highlights.
+- Tags for the **system**, **legal / illegal**, **intro / chain**, and **shareable / solo**.
+- **Difficulty** as one rating from 1 to 5 stars (very easy to very hard), from the game's own
+  weighting of four ratings (mechanical skill, mental load, risk of loss, game knowledge); hover
+  for the breakdown.
+- **Requirements**: where it's offered, its place in the chain, the reputation rank needed, party,
+  buy-in, and **what it opens up** (the follow-up missions).
+- **Enemies**: the ship groups that spawn (hostile, to protect, objectives), with counts and the
+  hull names where the mission names them.
+- **Blueprints**: everything in the mission's reward pool, with the ones you own ticked.
+- **Rewards**: aUEC, reputation, items, and the blueprint odds ("1 of 12 in pool · 100 %").
+  Hauling pays by route, so those show "set by the route".
+
+Blueprints that no mission gives (event rewards such as ORS or XenoThreat) show a short note
+instead.
+
 ### OpenDeck plugin
 
 Drawn status keys and ship-function keys for [OpenDeck](https://github.com/nekename/OpenDeck)
@@ -128,8 +159,8 @@ Eight grouped actions cover everything:
 
 | Action | What it does |
 |---|---|
-| **Ship function** | About 100 functions: power, flight, combat, shields, missiles, mining, salvage, tractor beam, turret and ground vehicles |
-| **On-foot function** | mobiGlas, map, inventory, flashlight, helmet, weapons, stances, quick-select… |
+| **Ship function** | About 130 functions: power, flight, targeting, weapons, shields, missiles, bombs, countermeasures, mining, salvage, tractor beam, turret, ground vehicles, and accept / reject for invites and shared missions |
+| **On-foot function** | mobiGlas, map, inventory, flashlight, helmet, weapons, stances, quick-select, accept / reject… |
 | **Ship status** | Fuel, warning lights (RADR, MISL, HIT, PWR, COOL…) |
 | **Character** | Health, oxygen, food, water, body temperature, outside temperature, radiation, air |
 | **Game info** | Threat, quantum, contract, location, wallet |
@@ -144,15 +175,24 @@ from the **Deck** pill. Any single key can keep its own style.
 
 ![Character and environment keys](docs/images/deck-keys-vitals.png)
 
+Targeting, weapons, missile and bomb keys (cycle hostiles, nearest hostile, reticle lock, pinned
+targets, PIP modes, convergence, EMP and QED presets, missile and guns modes, bomb aim and range):
+
+![Targeting, weapons and missile keys in the four styles](docs/images/deck-keys-combat.png)
+
+PIP and gunnery toggles light up from the game's live state. Food, water, hydrogen and quantum
+keys **blink** at 15 % or less, like the window.
+
 Function keys the game leaves without a keyboard key show **UNBOUND** until you bind one in the
 game's Controls. New bindings are picked up by themselves.
 
 ### Ready-made deck pages and automatic switching
 
 The **Deck** pill (with OpenDeck closed) builds ready-made pages: **Startup, Flight, Combat,
-Mining, Salvage, Turret, On foot and Ground**, laid out for 15-key and 32-key decks. It can also
-set the **Auto profile** rules that switch between them: a startup page when you sit in a cold
-ship, flight after takeoff, combat when you're shot at, on foot when you get up. It never
+Missiles, Mining, Salvage, Turret, On foot and Ground**, laid out for 15-key and 32-key decks. It
+can also set the **Auto profile** rules that switch between them: a startup page when you sit in a
+cold ship, flight after takeoff (also from a station pad), combat when you're shot at, missiles
+when you switch to missile mode (5.0), on foot when you get up. It never
 changes your existing pages, and your old rules are saved as a `.bak` file.
 
 ![The 32-key page layouts](docs/images/deck-pages-32key.png)
@@ -202,16 +242,17 @@ That's the only setup step. Restart OpenDeck after installing the plugin, and lo
 
    | # | When | Page | Why here |
    |---|---|---|---|
-   | 1 | In combat | Combat | A fight always wins |
-   | 2 | In a turret | Turret | |
-   | 3 | Ground vehicle | Ground | |
-   | 4 | On foot | On foot | |
-   | 5 | Ship powered off | Startup | Sitting down in a cold ship |
-   | 6 | Taking off | Flight | Leaving the pad |
-   | 7 | Landed | Startup | Back on the pad |
-   | 8 | Pilot seat + role *Mining* | Mining | Prospector, MOLE, ROC, Golem |
-   | 9 | Pilot seat + role *Salvage* | Salvage | Vulture, Fortune, Reclaimer |
-   | 10 | Pilot seat | Flight | Everything else in the pilot seat |
+   | 1 | Missile mode (5.0) | Missiles | Chosen on purpose, so it wins over combat |
+   | 2 | In combat | Combat | A fight wins over everything below |
+   | 3 | In a turret | Turret | |
+   | 4 | Ground vehicle | Ground | |
+   | 5 | On foot | On foot | |
+   | 6 | Ship powered off | Startup | Sitting down in a cold ship |
+   | 7 | Taking off | Flight | Leaving the pad |
+   | 8 | Landed | Startup | Back on the pad |
+   | 9 | Pilot seat + role *Mining* | Mining | Prospector, MOLE, ROC, Golem |
+   | 10 | Pilot seat + role *Salvage* | Salvage | Vulture, Fortune, Reclaimer |
+   | 11 | Pilot seat | Flight | Everything else in the pilot seat |
 
 How it behaves:
 
@@ -220,7 +261,7 @@ How it behaves:
 - Use SC NetMon's **Profile switch** key rather than other plugins' profile keys, because
   OpenDeck lets only one plugin switch pages at a time.
 - **In combat** turns on with RADR / MISL / HIT warnings, shields or hull dropping, or your own
-  guns firing, and stays on for 20 s after the last sign.
+  guns firing, and stays on for 60 s after the last sign.
 - Press the Auto profile key to pause or resume switching.
 - After you pick the same page by hand three times in the same situation, the key shows
   **rule idea**: one click in its settings adds that rule.
