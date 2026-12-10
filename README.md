@@ -1,12 +1,12 @@
-# SC NetMon
+# Star-Panel
 
 **A cockpit companion for Star Citizen on Linux and Windows:** a live status window, a refinery
 calculator, a blueprint tracker, and an OpenDeck plugin that turns your Stream Deck into a
 ship's control panel.
 
-![The SC NetMon window in a MISC Prospector](docs/images/window-ship.png)
+![The Star-Panel window in a MISC Prospector](docs/images/window-ship.png)
 
-SC NetMon reads the game's own **local telemetry service** (`127.0.0.1:2942`) and its log files.
+Star-Panel reads the game's own **local telemetry** (on your own PC) and its log files.
 It is **read-only**: it never talks to CIG's servers, never automates anything, and the only
 input it ever sends to the game is the key binding of a deck key **you press yourself**.
 
@@ -72,7 +72,7 @@ environment.
 
 A 3D map of the Stanton, Pyro and Nyx systems showing **what can be harvested where**: every
 planet, moon, asteroid belt, Lagrange point, mining base and station, with its resources. It
-opens in SC NetMon's own map window.
+opens in Star-Panel's own map window.
 
 ![The harvestable map at Daymar](docs/images/harvestable-map.png)
 
@@ -83,7 +83,7 @@ opens in SC NetMon's own map window.
 - Clicking a refinery station shows its bonuses for each ore, from the same data as the
   Refinery calculator.
 - The **Map** button on the window's Resources card opens the map at your current location.
-  `sc-netmon --map <place>` does the same from a terminal.
+  `star-panel --map <place>` does the same from a terminal.
 - Orbit, pan and zoom freely, double-click to focus a body, and switch systems from the top bar.
 
 The resource data comes from the game's own files and is regenerated after each patch.
@@ -111,7 +111,7 @@ Every crafting blueprint you've been rewarded, kept for good. The **Blueprints**
 
 - Read from your **LIVE** `Game.log` and `logbackups`, then watched while you play: a new reward
   shows up within seconds.
-- Saved in SC NetMon's own list, so nothing is lost when the game deletes old logs.
+- Saved in Star-Panel's own list, so nothing is lost when the game deletes old logs.
 - Browse by group and type with owned / total counts, or search everything at once.
 - **Missing** shows what you don't have yet. Mark one with **I own this**, or tick several and
   **Add selected**, with an optional month and year.
@@ -125,7 +125,7 @@ new blueprints are known as soon as the data is regenerated for a patch.
 
 #### Which missions give a blueprint
 
-**Missions (n)** on a blueprint lists every mission that can reward it, best paying first. Pick
+**Missions (n)** on a blueprint lists every mission that can reward it, easiest first. Pick
 one for the full mission card:
 
 ![The missions that reward a blueprint, and a mission card](docs/images/blueprint-missions.png)
@@ -202,32 +202,33 @@ changes your existing pages, and your old rules are saved as a `.bak` file.
 ## Install
 
 Download the package for your system from this repository:
-[`sc-netmon-linux-x86_64.tar.gz`](sc-netmon-linux-x86_64.tar.gz) or
-[`sc-netmon-windows.zip`](sc-netmon-windows.zip).
+[`star-panel-linux-x86_64.tar.gz`](star-panel-linux-x86_64.tar.gz) or
+[`star-panel-windows.zip`](star-panel-windows.zip).
 
-**Linux:** unpack `sc-netmon-linux-x86_64.tar.gz` and run `./install.sh` inside it (no root
-needed). It installs the program, a menu entry, a `sc-netmon` command, and the OpenDeck plugin
+**Linux:** unpack `star-panel-linux-x86_64.tar.gz` and run `./install.sh` inside it (no root
+needed). It installs the program, a menu entry, a `star-panel` command, and the OpenDeck plugin
 if OpenDeck has been run once. `./uninstall.sh` removes it (your settings and sessions stay).
-This build needs a recent glibc (2.43 or newer); the installer checks.
+This build needs a recent glibc; the installer checks. On older systems,
+[build from source](#building-from-source).
 
-**Windows:** unpack `sc-netmon-windows.zip` and double-click `sc-netmon.exe`. To install the
+**Windows:** unpack `star-panel-windows.zip` and double-click `star-panel.exe`. To install the
 OpenDeck plugin:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\install_opendeck.ps1
 ```
 
-**Turning on the game's telemetry.** On its first start SC NetMon does this for you and shows a
+**Turning on the game's telemetry.** On its first start Star-Panel does this for you and shows a
 banner (with Undo):
 
 - **Windows:** sets the user environment variable `GRPC_CLIENT_SERVER_ENABLED=true`.
 - **Linux:** adds the same setting to the game's Wine prefix (`user.reg`, found from the running
   game or `~/Games/star-citizen`). It only edits the file while that prefix's Wine is closed, and
-  keeps a backup as `user.reg.sc-netmon.bak`.
+  keeps a backup as `user.reg.star-panel.bak`.
 
 Then fully close the RSI Launcher (including its tray icon) and the game, and start them again.
 That's the only setup step. Restart OpenDeck after installing the plugin, and look for the
-**SC NetMon** category.
+**Star-Panel** category.
 
 > Auto profile and Profile switch need OpenDeck, because Elgato's Stream Deck app only lets a
 > plugin switch to profiles bundled with it. All other keys work in both.
@@ -258,7 +259,7 @@ How it behaves:
 
 - It switches only when your situation changes and has held for a second. A page you pick by
   hand stays until your situation changes again.
-- Use SC NetMon's **Profile switch** key rather than other plugins' profile keys, because
+- Use Star-Panel's **Profile switch** key rather than other plugins' profile keys, because
   OpenDeck lets only one plugin switch pages at a time.
 - **In combat** turns on with RADR / MISL / HIT warnings, shields or hull dropping, or your own
   guns firing, and stays on for 60 s after the last sign.
@@ -281,8 +282,8 @@ How it behaves:
 - The map window needs WebKitGTK 4.1 (`libwebkit2gtk-4.1-0`, already on most desktops).
   Without it, the map opens in your browser.
 - Sounds play with PipeWire's `pw-play` (or `aplay`).
-- Files: settings in `~/.config/sc-netmon`, sessions in `~/.local/share/sc-netmon/sessions`,
-  cache in `~/.cache/sc-netmon`.
+- Files: settings in `~/.config/star-panel`, sessions in `~/.local/share/star-panel/sessions`,
+  cache in `~/.cache/star-panel`.
 
 **Windows**
 
@@ -290,7 +291,7 @@ How it behaves:
   blocks the key presses.
 - The program isn't code-signed, so SmartScreen may warn the first time.
 - The map window uses WebView2 (part of Windows 10 and 11).
-- Files: settings in `%APPDATA%\sc-netmon`, sessions and cache in `%LOCALAPPDATA%\sc-netmon`.
+- Files: settings in `%APPDATA%\star-panel`, sessions and cache in `%LOCALAPPDATA%\star-panel`.
 
 ---
 
@@ -307,5 +308,5 @@ How it behaves:
   [Narack1735](https://github.com/Narack1735) (data as of 2026-11-17, every constant checked
   against 1,331 in-game observations).
 
-SC NetMon is a fan-made tool and isn't affiliated with Cloud Imperium Games. Star Citizen® is a
+Star-Panel is a fan-made tool and isn't affiliated with Cloud Imperium Games. Star Citizen® is a
 registered trademark of Cloud Imperium Rights LLC.
