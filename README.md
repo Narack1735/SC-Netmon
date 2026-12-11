@@ -164,7 +164,8 @@ instead.
   of each material from your scanner. It shows the value that quality counts as, and what each
   slot does to each stat.
 - **Result**: the finished item's stats against a standard one, as a value or a %, on a bar
-  from worst to best materials.
+  from worst to best materials, then the item's **other stats** (damage, ranges, fire modes,
+  magazine, regeneration, cooldown, damage reduction …) at their standard values.
 - **Where to get it**: how each material is gathered, the richest places on the harvestable map,
   the refineries with the best yield bonus, and the chance a rock is as good as your quality.
 
