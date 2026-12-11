@@ -25,6 +25,7 @@ input it ever sends to the game is the key binding of a deck key **you press you
 - [Install](#install)
 - [Setting up Auto profile by hand](#setting-up-auto-profile-by-hand)
 - [Notes](#notes)
+- [Building from source](#building-from-source)
 - [Credits](#credits)
 
 ---
@@ -126,7 +127,7 @@ Every crafting blueprint you've been rewarded, kept for good. The **Blueprints**
 - **Receivable only** (the default) limits the lists to blueprints the game actually rewards.
 - **Export / import** your list as JSON, to move it to another PC or keep a backup.
 
-The catalog (about 1,700 blueprints, 844 receivable) is generated from the game's data files, so
+The catalog (about 1,700 blueprints, 852 receivable) is generated from the game's data files, so
 new blueprints are known as soon as the data is regenerated for a patch.
 
 #### Which missions give a blueprint
@@ -152,6 +153,24 @@ one for the full mission card:
 
 Blueprints that no mission gives (event rewards such as ORS or XenoThreat) show a short note
 instead.
+
+#### Craft it: what your materials' quality does
+
+**Craft it** on a blueprint opens the craft view:
+
+![The craft view](docs/images/craft-view.png)
+
+- **Craft**: set how many to make (amounts and craft time scale with it), and type the quality
+  of each material from your scanner. It shows the value that quality counts as, and what each
+  slot does to each stat.
+- **Result**: the finished item's stats against a standard one, as a value or a %, on a bar
+  from worst to best materials.
+- **Where to get it**: how each material is gathered, the richest places on the harvestable map,
+  the refineries with the best yield bonus, and the chance a rock is as good as your quality.
+
+The maths follows the game, checked with test crafts: a material's quality counts as its quality
+band's value, each slot scales its stats in a straight line, and slots that move the same stat
+add up. Refining keeps quality. The quality you type is remembered for each material.
 
 ### OpenDeck plugin
 
@@ -233,16 +252,13 @@ changes your existing pages, and your old rules are saved as a `.bak` file.
 
 ## Install
 
-Download the package for your system from this repository:
-[`star-panel-linux-x86_64.tar.gz`](star-panel-linux-x86_64.tar.gz) or
-[`star-panel-windows.zip`](star-panel-windows.zip).
-
 **Linux:** unpack `star-panel-linux-x86_64.tar.gz` and run `./install.sh` inside it (no root
 needed). It installs the program, a menu entry, a `star-panel` command, and the OpenDeck plugin
 if OpenDeck has been run once. `./uninstall.sh` removes it (your settings and sessions stay).
 Runs on Ubuntu 24.04 and newer (and other distributions with glibc 2.39 or newer); the
 installer checks. The harvestable map window also needs WebKitGTK 4.1
-(`sudo apt install libwebkit2gtk-4.1-0`; without it the map opens in your browser). 
+(`sudo apt install libwebkit2gtk-4.1-0`; without it the map opens in your browser). On older
+systems, [build from source](#building-from-source).
 
 **Windows:** unpack `star-panel-windows.zip` and double-click `star-panel.exe`. To install the
 OpenDeck plugin:
@@ -325,6 +341,29 @@ How it behaves:
 - The program isn't code-signed, so SmartScreen may warn the first time.
 - The map window uses WebView2 (part of Windows 10 and 11).
 - Files: settings in `%APPDATA%\star-panel`, sessions and cache in `%LOCALAPPDATA%\star-panel`.
+
+---
+
+## Building from source
+
+You need stable Rust. `protoc` isn't needed. On Linux, building the map window also needs
+`libwebkit2gtk-4.1-dev`.
+
+```bash
+cargo build --release
+cargo test --release
+```
+
+| Script | What it does |
+|---|---|
+| `tools/install_opendeck.sh` | Install the plugin into OpenDeck (Linux) |
+| `tools/package_linux.sh` | Build `dist/star-panel-linux-x86_64.tar.gz` in the Ubuntu 24.04 builder (needs podman) |
+| `tools/build_linux_compat.sh` | Build the Linux binaries in the Ubuntu 24.04 builder (`target/compat/`) |
+| `tools/package_windows.sh` | Cross-compile `dist/star-panel-windows.zip` (needs `rustup target add x86_64-pc-windows-gnu` and mingw-w64) |
+| `tools/gen_resources.py` | Regenerate the resource table from the harvestable map |
+| `tools/gen_blueprints.py` | Regenerate the blueprint catalog from a game-data export |
+| `tools/gen_missions.py` | Regenerate the missions that reward blueprints (briefs, rewards, enemies, unlocks) |
+| `tools/check_telemetry_schema.py` | Compare a new game build's telemetry schema with Star-Panel's |
 
 ---
 
