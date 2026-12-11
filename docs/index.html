@@ -7,7 +7,7 @@
   <meta name="description" content="Star-Panel is a Star Citizen companion for Windows and Linux with live game telemetry, a 3D harvestable resource map, refinery calculations, blueprint and mission tracking, and OpenDeck Stream Deck integration.">
   <meta name="keywords" content="Star Citizen companion app, Star Citizen telemetry, Star Citizen resource map, Star Citizen refinery calculator, Star Citizen blueprint tracker, Star Citizen Stream Deck, OpenDeck">
   <meta name="author" content="Narack1735">
-  <meta name="theme-color" content="#0a1119">
+  <meta name="theme-color" content="#070b11">
   <link rel="canonical" href="https://narack1735.github.io/Star-Panel/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Star-Panel — Your Star Citizen Cockpit Companion">
@@ -15,7 +15,9 @@
   <meta property="og:url" content="https://narack1735.github.io/Star-Panel/">
   <meta property="og:image" content="https://github.com/Narack1735/Star-Panel/raw/main/docs/images/window-ship.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -35,112 +37,229 @@
 <body>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Star-Panel home">
-      <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v20L24 45 5 34V14L24 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m24 10 12 7v14l-12 7-12-7V17l12-7Z" fill="none" stroke="currentColor" opacity=".55"/><path d="m14 27 8-13 12 20-10-6-10-1Z" fill="currentColor"/></svg></span>
-      <span>STAR<span class="brand-dash">/</span>PANEL</span>
+      <img src="images/star-panel-icon.png" alt="" width="40" height="40">
+      <span class="brand-text"><b>Star-Panel</b><span>Star Citizen cockpit companion</span></span>
     </a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav class="nav">
-      <a href="#features">Capabilities</a>
-      <a href="#screenshots">Screenshots</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="#download" class="nav-cta">Download <span>↗</span></a>
+      <a class="pill" href="#features">Features</a>
+      <a class="pill" href="#screenshots">Screenshots</a>
+      <a class="pill" href="#how-it-works">How it works</a>
+      <a class="pill pill-ok" href="#download">Download</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="hero-grid"></div>
       <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> STAR CITIZEN COMPANION · WINDOWS + LINUX</div>
-        <h1>Your universe.<br><span>Your intelligence.</span></h1>
-        <p class="hero-lede">A cockpit companion built to keep the details of your Star Citizen journey in view — from live ship telemetry to resource intelligence, refinery planning, blueprints and Stream Deck controls.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#download">Get Star-Panel <span>↓</span></a>
-          <a class="button button-quiet" href="https://github.com/Narack1735/Star-Panel" target="_blank" rel="noopener">Explore the project <span>↗</span></a>
+        <div class="eyebrow"><span class="status-dot"></span> Windows + Linux · free · open source</div>
+        <h1>Your ship.<br><em>At a glance.</em></h1>
+        <p class="hero-lede">A cockpit companion for Star Citizen: live ship and body status, a 3D resource map, a refinery calculator, blueprints, crafting and Stream Deck keys, in one window beside the game.</p>
+        <div class="actions">
+          <a class="pill pill-big pill-fill" href="#download">Get Star-Panel ↓</a>
+          <a class="pill pill-big" href="https://github.com/Narack1735/Star-Panel" target="_blank" rel="noopener">View on GitHub ↗</a>
         </div>
-        <div class="hero-footnote"><span class="tiny-check">✓</span> Free · Open source · Read-only game telemetry</div>
+        <p class="hero-note"><b>✓</b> Reads the game's own files on your PC. It never talks to CIG's servers.</p>
       </div>
-      <div class="hero-visual" aria-label="Decorative futuristic telemetry display">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="scanline"></div>
-        <div class="hud-top"><span>SP / FLIGHT SYSTEMS</span><span class="hud-live">● LIVE LINK</span></div>
-        <div class="hud-center">
-          <div class="hud-kicker">FLIGHT TELEMETRY</div>
-          <div class="ship-symbol"><svg viewBox="0 0 300 230" role="img" aria-label="Abstract spacecraft outline"><path d="M150 15 180 82 264 153 190 142 150 210 110 142 36 153 120 82Z" fill="rgba(89,194,222,.08)" stroke="#74d8ee" stroke-width="2"/><path d="m150 15 0 195M120 82h60M36 153l114-18 114 18M110 142l40-7 40 7" fill="none" stroke="#74d8ee" stroke-width="1" opacity=".65"/><circle cx="150" cy="113" r="12" fill="none" stroke="#d4faff" stroke-width="1.5"/><path d="M150 101v24m-12-12h24" stroke="#d4faff" opacity=".7"/></svg></div>
-          <div class="hud-readouts"><div><small>VELOCITY</small><strong>— — —</strong></div><div><small>SHIELDS</small><strong class="cyan">ONLINE</strong></div><div><small>QUANTUM</small><strong>READY</strong></div></div>
-        </div>
-        <div class="hud-bottom"><span>STANDBY FOR TELEMETRY</span><span>SP-01 // SYSTEMS NOMINAL</span></div>
-        <div class="corner corner-tl"></div><div class="corner corner-br"></div>
-      </div>
-      <div class="hero-stats">
-        <div><strong>LIVE</strong><span>Game telemetry</span></div>
-        <div><strong>3D</strong><span>Resource systems map</span></div>
-        <div><strong>9</strong><span>Refinery methods compared</span></div>
-        <div><strong>2</strong><span>Desktop platforms</span></div>
+      <a class="plate hero-shot" href="images/window-ship.png" target="_blank" rel="noopener">
+        <img src="images/window-ship.png" alt="The Star-Panel window during a mining run in a MISC Prospector" width="1280" height="900">
+      </a>
+
+      <div class="plate readouts">
+        <div class="kv"><small>Systems</small><strong class="blue">3</strong><span>Stanton, Pyro, Nyx</span></div>
+        <div class="kv"><small>Refinery methods</small><strong>9</strong><span>Compared side by side</span></div>
+        <div class="kv"><small>Blueprints</small><strong>1,712</strong><span>With missions that give them</span></div>
+        <div class="kv"><small>Telemetry</small><strong class="ok">Read-only</strong><span>Keys send only what you press</span></div>
       </div>
     </section>
 
-    <section class="intro section-wrap">
-      <div class="section-tag">01 / THE COMPANION</div>
+    <section class="section">
+      <div class="section-tag">The companion</div>
       <div class="intro-grid">
         <h2>More awareness.<br><em>Less tab switching.</em></h2>
-        <div><p class="section-lede">Star-Panel brings the information you need into one companion experience, so you can stay focused on flying, mining, salvaging, crafting and exploring.</p><p class="muted">It reads Star Citizen's local telemetry and log files on your own PC. Star-Panel is read-only: it does not communicate with CIG's servers or automate gameplay. OpenDeck controls send only the game key binding for a deck key you choose to press.</p></div>
+        <div>
+          <p class="section-lede">Star-Panel keeps what you need in one place, so you can stay on flying, mining, salvaging, crafting and exploring.</p>
+          <p class="muted">It reads Star Citizen's local telemetry and log files on your own PC. It does not talk to CIG's servers or play for you. OpenDeck keys send only the game key you press.</p>
+        </div>
       </div>
     </section>
 
-    <section class="features section-wrap" id="features">
-      <div class="section-heading"><div><div class="section-tag">02 / CAPABILITIES</div><h2>Built for life in the 'verse.</h2></div><p class="muted">A connected toolkit for the cockpit, the refinery, the crafting bench and your desk.</p></div>
+    <section class="section" id="features">
+      <div class="section-heading">
+        <div><div class="section-tag">Features</div><h2>Built for life in the 'verse.</h2></div>
+        <p class="muted">For the cockpit, the refinery, the crafting bench and your desk.</p>
+      </div>
+
       <div class="feature-grid">
-        <article class="feature-card feature-wide">
-          <div class="feature-icon">⌁</div><div class="feature-label">01 / SITUATIONAL AWARENESS</div>
-          <h3>Your cockpit, at a glance.</h3><p>Monitor flight, shields, hull, fuel, vitals, quantum travel, server performance and session activity. The window adapts to ship and on-foot play, with optional voice callouts for important warnings.</p>
-          <div class="mini-dashboard"><div class="mini-top"><span>SHIP STATUS</span><span class="pill">CONNECTED</span></div><div class="mini-gauges"><div class="gauge"><b>SHD</b><strong>100%</strong><i></i></div><div class="gauge"><b>HULL</b><strong>100%</strong><i></i></div><div class="gauge"><b>FUEL</b><strong>84%</strong><i></i></div></div><div class="mini-line"><span>QUANTUM DRIVE</span><b>READY</b></div></div>
+        <article class="plate feature feature-wide">
+          <div>
+            <div class="plate-head"><span class="tab">Status</span></div>
+            <h3>Your cockpit, at a glance.</h3>
+            <p>Flight, shields, hull, fuel, vitals, quantum travel, server performance and your session. The window changes between ship and on-foot play, and can speak warnings out loud.</p>
+          </div>
+          <div class="demo">
+            <div class="cockpit-demo">
+              <div class="ring"><span>80%</span></div>
+              <div>
+                <div class="kv"><small>Shield level</small><strong>80%</strong></div>
+                <div class="bar"><i style="width:80%"></i></div>
+                <div class="kv" style="margin-top:12px"><small>Hull</small><strong>95%</strong></div>
+                <div class="bar ok"><i style="width:95%"></i></div>
+              </div>
+            </div>
+            <div class="fuel">
+              <div>H2 <b>90%</b><div class="bar"><i style="width:90%"></i></div></div>
+              <div>QT <b>12%</b><div class="bar bad"><i style="width:12%"></i></div></div>
+            </div>
+          </div>
         </article>
-        <article class="feature-card">
-          <div class="feature-icon">⌖</div><div class="feature-label">02 / EXPLORATION</div><h3>Find what you can harvest.</h3><p>Explore a 3D map of Stanton, Pyro and Nyx. Search resources across systems and see where ship mining, hand mining, salvage and other harvestables can be found.</p><div class="feature-art map-art"><span class="map-ring"></span><span class="map-node n1"></span><span class="map-node n2"></span><span class="map-node n3"></span><span class="map-cross">+</span></div>
+
+        <article class="plate feature">
+          <div class="plate-head"><span class="tab">Ship mining</span><span class="tag">Map</span></div>
+          <h3>Find what you can harvest.</h3>
+          <p>A 3D map of Stanton, Pyro and Nyx. Search a resource and see where ship mining, hand mining, salvage and plants are found.</p>
+          <div class="demo rows">
+            <div>Daymar</div>
+            <div><span>Silicon</span><span class="num">34.8%</span></div>
+            <div><span>Quartz</span><span class="num">34.7%</span></div>
+            <div><span>Agricium</span><span class="num">28.5%</span></div>
+          </div>
         </article>
-        <article class="feature-card">
-          <div class="feature-icon">⌗</div><div class="feature-label">03 / REFINING</div><h3>Make every refinery job count.</h3><p>Compare nine refining methods by time, cost, yield and profit. Review station bonuses, live UEX Corp prices and job countdowns before committing your haul.</p><div class="method-bars"><span style="width:91%">YIELD</span><span style="width:72%">PROFIT</span><span style="width:54%">TIME</span></div>
+
+        <article class="plate feature">
+          <div class="plate-head"><span class="tab">Refinery</span></div>
+          <h3>Make every refinery job count.</h3>
+          <p>Compare nine methods by time, cost, yield and profit, with station bonuses, UEX Corp prices and job countdowns.</p>
+          <div class="demo rows">
+            <div class="sub">Best refinery</div>
+            <div class="dimrow"><span>Silicon</span><span class="val">Levski <span class="ok">+8%</span></span></div>
+            <div class="dimrow"><span>Quartz</span><span class="val">ARC-L1 <span class="ok">+11%</span></span></div>
+            <div class="dimrow"><span>Agricium</span><span class="val">MIC-L1 <span class="ok">+8%</span></span></div>
+          </div>
         </article>
-        <article class="feature-card">
-          <div class="feature-icon">▤</div><div class="feature-label">04 / CRAFTING INTELLIGENCE</div><h3>Keep your blueprints close.</h3><p>Track blueprint rewards as you play, browse the catalog, discover which missions offer them and plan crafting materials, quality and outcomes.</p><div class="blueprint-lines"><i></i><i></i><i></i><i></i></div>
+
+        <article class="plate feature">
+          <div class="plate-head"><span class="tab">Blueprints</span></div>
+          <h3>Know where every blueprint comes from.</h3>
+          <p>Blueprints you receive are logged as you play. Browse the catalog, see which missions give each one, and plan a craft with your materials' quality.</p>
+          <div class="demo rows">
+            <div><span>P4-AR fire rate</span><span class="val blue">850.82 rpm</span></div>
+            <div class="dimrow"><span>Iron 758 counts as</span><span class="num">710</span></div>
+            <div class="bar"><i style="width:62%"></i></div>
+          </div>
         </article>
-        <article class="feature-card">
-          <div class="feature-icon">▦</div><div class="feature-label">05 / DESK INTEGRATION</div><h3>Put your controls within reach.</h3><p>Connect OpenDeck and compatible Stream Deck hardware with ship-function keys, live status indicators, dials, touch-strip readouts and ready-made pages that adapt to your activity.</p><div class="deck-keys"><i>GEAR</i><i>VTOL</i><i>LIGHTS</i><i>LOCK</i><i>SHIELDS</i><i>MAP</i></div>
+
+        <article class="plate feature">
+          <div class="plate-head"><span class="tab">Deck</span></div>
+          <h3>Put your controls within reach.</h3>
+          <p>OpenDeck and Stream Deck keys for ship functions, with live state, dials and touch-strip readouts, and pages that switch with what you are doing.</p>
+          <div class="demo"><img class="deck-strip" src="images/deck-strip-steel.png" alt="Stream Deck keys in the Cockpit steel style: Gear up, Coupled, Lights, Doors shut" loading="lazy"></div>
         </article>
-        <article class="feature-card feature-wide feature-platform">
-          <div><div class="feature-icon">⌘</div><div class="feature-label">06 / CROSS-PLATFORM</div><h3>Choose your platform.</h3><p>Native desktop packages are available for Windows and Linux. Install the build that fits your setup and get back to the 'verse.</p></div>
-          <div class="platform-chips"><span>▣ WINDOWS</span><span>◈ LINUX</span><span>↗ OPENDECK</span></div>
+
+        <article class="plate feature feature-wide">
+          <div>
+            <div class="plate-head"><span class="tab">Platforms</span></div>
+            <h3>Windows and Linux.</h3>
+            <p>Packages for both. Install the one for your setup and get back to the 'verse.</p>
+          </div>
+          <div class="chips">
+            <span class="pill pill-blue">Windows</span>
+            <span class="pill pill-blue">Linux</span>
+            <span class="pill pill-ok">OpenDeck</span>
+            <span class="pill pill-warn">Stream Deck + / + XL</span>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="screens section-wrap" id="screenshots">
-      <div class="section-heading"><div><div class="section-tag">03 / IN THE APPLICATION</div><h2>See Star-Panel in action.</h2></div><p class="muted">A few views from the companion. Open the repository for the complete image collection.</p></div>
-      <div class="screens-grid">
-        <figure class="screen-card screen-large"><img src="images/window-ship.png" alt="Star-Panel ship cockpit telemetry window" loading="lazy" onerror="this.closest('figure').classList.add('image-missing')"><figcaption><b>Cockpit telemetry</b><span>Flight, ship systems and status</span></figcaption></figure>
-        <figure class="screen-card"><img src="images/harvestable-map.png" alt="Star-Panel 3D harvestable resource map" loading="lazy" onerror="this.closest('figure').classList.add('image-missing')"><figcaption><b>Resource intelligence</b><span>Explore harvestable locations</span></figcaption></figure>
-        <figure class="screen-card"><img src="images/refinery.png" alt="Star-Panel refinery calculator" loading="lazy" onerror="this.closest('figure').classList.add('image-missing')"><figcaption><b>Refinery planning</b><span>Compare methods and returns</span></figcaption></figure>
-        <figure class="screen-card"><img src="images/blueprints.png" alt="Star-Panel blueprint tracker" loading="lazy" onerror="this.closest('figure').classList.add('image-missing')"><figcaption><b>Blueprint tracking</b><span>Rewards, missions and crafting</span></figcaption></figure>
+    <section class="section" id="screenshots">
+      <div class="section-heading">
+        <div><div class="section-tag">In the app</div><h2>See Star-Panel in action.</h2></div>
+        <p class="muted">Click a picture to see it full size.</p>
       </div>
-      <p class="screens-note">If a screenshot tile is empty, add the matching image to the existing <code>docs/images/</code> folder or update its filename in <code>index.html</code>.</p>
+      <div class="shots">
+        <figure class="plate shot shot-big">
+          <a href="images/window-ship.png" target="_blank" rel="noopener"><img src="images/window-ship.png" alt="Star-Panel ship status window" loading="lazy"></a>
+          <figcaption><span class="tab">Cockpit</span> Flight, ship systems and status</figcaption>
+        </figure>
+        <figure class="plate shot">
+          <a href="images/harvestable-map.png" target="_blank" rel="noopener"><img src="images/harvestable-map.png" alt="Star-Panel 3D harvestable resource map" loading="lazy"></a>
+          <figcaption><span class="tab">Map</span> Where resources are</figcaption>
+        </figure>
+        <figure class="plate shot">
+          <a href="images/refinery.png" target="_blank" rel="noopener"><img src="images/refinery.png" alt="Star-Panel refinery calculator" loading="lazy"></a>
+          <figcaption><span class="tab">Refinery</span> Methods and returns</figcaption>
+        </figure>
+        <figure class="plate shot">
+          <a href="images/blueprints.png" target="_blank" rel="noopener"><img src="images/blueprints.png" alt="Star-Panel blueprint list" loading="lazy"></a>
+          <figcaption><span class="tab">Blueprints</span> Rewards and missions</figcaption>
+        </figure>
+        <figure class="plate shot">
+          <a href="images/craft-view.png" target="_blank" rel="noopener"><img src="images/craft-view.png" alt="Star-Panel craft planner" loading="lazy"></a>
+          <figcaption><span class="tab">Craft</span> What quality does</figcaption>
+        </figure>
+        <figure class="plate shot">
+          <a href="images/window-on-foot.png" target="_blank" rel="noopener"><img src="images/window-on-foot.png" alt="Star-Panel on-foot view" loading="lazy"></a>
+          <figcaption><span class="tab">On foot</span> Vitals and suit</figcaption>
+        </figure>
+      </div>
+      <p class="shots-note">More pictures, including every deck page, are in the <a href="https://github.com/Narack1735/Star-Panel#readme" target="_blank" rel="noopener">README on GitHub</a>.</p>
     </section>
 
-    <section class="trust section-wrap" id="how-it-works">
-      <div class="trust-panel"><div class="section-tag">04 / DESIGNED WITH CARE</div><h2>Your data stays<br><em>on your machine.</em></h2><p>Star-Panel reads local game telemetry and log files. It does not connect to CIG's servers, modify game data or automate gameplay. Optional deck controls are triggered by your own physical key presses.</p><a href="https://github.com/Narack1735/Star-Panel#notes" target="_blank" rel="noopener" class="text-link">Read the technical notes ↗</a></div>
-      <div class="trust-points"><div><span>01</span><div><b>Local telemetry</b><p>Reads data generated by the game on your PC.</p></div></div><div><span>02</span><div><b>Read-only companion</b><p>No server interaction with CIG and no gameplay automation.</p></div></div><div><span>03</span><div><b>Windows + Linux</b><p>Desktop packages for both platforms.</p></div></div><div><span>04</span><div><b>Community-powered data</b><p>Includes UEX Corp market pricing, with caching.</p></div></div></div>
+    <section class="section" id="how-it-works">
+      <div class="trust">
+        <div class="plate trust-copy">
+          <span class="tab">How it works</span>
+          <h2>Your data stays<br><em>on your machine.</em></h2>
+          <p>Star-Panel reads the telemetry and log files the game writes on your PC. It does not connect to CIG's servers, change game files or play for you. Deck keys act only when you press them.</p>
+          <a class="link" href="https://github.com/Narack1735/Star-Panel#notes" target="_blank" rel="noopener">Read the technical notes ↗</a>
+        </div>
+        <div class="plate points">
+          <div><span class="tab">01</span><div><b>Local telemetry</b><p>Reads what the game writes on your PC.</p></div></div>
+          <div><span class="tab">02</span><div><b>Read-only</b><p>No contact with CIG's servers and no automation.</p></div></div>
+          <div><span class="tab">03</span><div><b>Windows + Linux</b><p>Packages for both.</p></div></div>
+          <div><span class="tab">04</span><div><b>Community data</b><p>UEX Corp market prices, cached.</p></div></div>
+        </div>
+      </div>
     </section>
 
-    <section class="download section-wrap" id="download">
-      <div class="download-frame">
-        <div class="download-copy"><div class="section-tag">05 / READY TO LAUNCH</div><h2>Take your place<br>in the cockpit.</h2><p>Download Star-Panel for your platform. Installation instructions and the latest project updates are available in the repository.</p><div class="download-actions"><a class="button button-primary" href="https://github.com/Narack1735/Star-Panel/raw/refs/heads/main/star-panel-windows.zip">Download for Windows <span>↓</span></a><a class="button button-outline" href="https://github.com/Narack1735/Star-Panel/raw/refs/heads/main/star-panel-linux-x86_64.tar.gz">Download for Linux <span>↓</span></a></div><div class="download-meta">Free download · Check the repository for the latest build</div></div>
-        <div class="download-side"><div class="download-orbit"></div><div class="download-mark">SP<span>01</span></div><div class="download-side-caption">SYSTEMS READY<br>YOUR NEXT SESSION AWAITS</div></div>
+    <section class="section" id="download">
+      <div class="plate download">
+        <div>
+          <span class="tab">Download</span>
+          <h2>Take your place<br><em>in the cockpit.</em></h2>
+          <p>Download Star-Panel for your platform. Install steps and the latest changes are in the repository.</p>
+          <div class="actions">
+            <a class="pill pill-big pill-fill" href="https://github.com/Narack1735/Star-Panel/raw/refs/heads/main/star-panel-windows.zip">Windows ↓</a>
+            <a class="pill pill-big pill-fill" href="https://github.com/Narack1735/Star-Panel/raw/refs/heads/main/star-panel-linux-x86_64.tar.gz">Linux ↓</a>
+          </div>
+          <div class="download-meta">Free · open source (GPL-3.0) · always the latest build</div>
+          <div class="win-note">
+            <b>Windows: "Windows protected your PC"?</b>
+            <p>Star-Panel isn't code-signed yet, so SmartScreen warns about it like any new program from the internet. Click <b>More info</b>, then <b>Run anyway</b>. You only need to do this once.</p>
+            <p>To skip the warning altogether: before unpacking, right-click the zip, choose <b>Properties</b>, tick <b>Unblock</b> and click <b>OK</b>.</p>
+          </div>
+        </div>
+        <div class="download-icon">
+          <img src="images/star-panel-icon.png" alt="Star-Panel icon" width="200" height="200" loading="lazy">
+          <span>● Systems ready</span>
+        </div>
       </div>
-      <div class="repo-strip"><span>Want the source, installation details or release notes?</span><a href="https://github.com/Narack1735/Star-Panel" target="_blank" rel="noopener">Visit Star-Panel on GitHub ↗</a></div>
+      <div class="repo-strip">
+        <span>Want the source, install details or release notes?</span>
+        <a href="https://github.com/Narack1735/Star-Panel" target="_blank" rel="noopener">Star-Panel on GitHub ↗</a>
+      </div>
     </section>
   </main>
 
-  <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">✦</span><span>STAR<span class="brand-dash">/</span>PANEL</span></a><p>Independent community project. Not affiliated with Cloud Imperium Games.</p><p>Star Citizen® is a registered trademark of Cloud Imperium Rights LLC.</p><a href="https://github.com/Narack1735/Star-Panel" target="_blank" rel="noopener">GitHub ↗</a></footer>
+  <footer class="footer">
+    <a class="brand" href="#top"><img src="images/star-panel-icon.png" alt="" width="30" height="30"><b>Star-Panel</b></a>
+    <p>Independent community project. Not affiliated with Cloud Imperium Games.</p>
+    <p>Star Citizen® is a registered trademark of Cloud Imperium Rights LLC.</p>
+    <p>Source code under the <a href="https://github.com/Narack1735/Star-Panel/blob/main/LICENSE" target="_blank" rel="noopener">GNU GPL v3</a>.</p>
+    <a class="pill" href="https://github.com/Narack1735/Star-Panel" target="_blank" rel="noopener">GitHub ↗</a>
+  </footer>
+
   <script>
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');

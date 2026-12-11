@@ -27,6 +27,7 @@ input it ever sends to the game is the key binding of a deck key **you press you
 - [Notes](#notes)
 - [Building from source](#building-from-source)
 - [Credits](#credits)
+- [Licence](#licence)
 
 ---
 
@@ -261,8 +262,15 @@ installer checks. The harvestable map window also needs WebKitGTK 4.1
 (`sudo apt install libwebkit2gtk-4.1-0`; without it the map opens in your browser). On older
 systems, [build from source](#building-from-source).
 
-**Windows:** unpack `star-panel-windows.zip` and double-click `star-panel.exe`. To install the
-OpenDeck plugin:
+**Windows:** unpack `star-panel-windows.zip` and double-click `star-panel.exe`.
+
+> **"Windows protected your PC"?** Star-Panel isn't code-signed yet, so Windows SmartScreen
+> warns about any new program from the internet. Click **More info**, then **Run anyway**.
+> You only need to do this once. To skip the warning altogether, right-click the zip *before*
+> unpacking it, choose **Properties**, tick **Unblock** at the bottom and click **OK**.
+> The full source is on GitHub if you'd like to check or build it yourself.
+
+To install the OpenDeck plugin:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\install_opendeck.ps1
@@ -339,7 +347,8 @@ How it behaves:
 
 - If you run Star Citizen as administrator, run OpenDeck as administrator too, or Windows
   blocks the key presses.
-- The program isn't code-signed, so SmartScreen may warn the first time.
+- The program isn't code-signed yet, so SmartScreen warns the first time (see
+  [Install](#install) for how to get past it).
 - The map window uses WebView2 (part of Windows 10 and 11).
 - Files: settings in `%APPDATA%\star-panel`, sessions and cache in `%LOCALAPPDATA%\star-panel`.
 
@@ -383,3 +392,21 @@ cargo test --release
 
 Star-Panel is a fan-made tool and isn't affiliated with Cloud Imperium Games. Star Citizen® is a
 registered trademark of Cloud Imperium Rights LLC.
+
+---
+
+## Licence
+
+Copyright © 2026 Narack1735.
+
+Star-Panel's source code is free software under the **GNU General Public License, version 3**
+([LICENSE](LICENSE)). You may use, study, change and share it; if you share a changed version,
+it must also be under GPL-3.0 with its source available. It comes with no warranty.
+
+The licence covers Star-Panel's own code and files. These keep their own terms:
+
+- Star Citizen names, game data and trademarks belong to Cloud Imperium Games.
+- Ship pictures by Star-Destroyer (scorg.tools) are used with permission and aren't covered by
+  the GPL.
+- The "Alba" voice is CC BY 4.0 (see [Credits](#credits)).
+- UEX Corp prices are their data, fetched from their service.
