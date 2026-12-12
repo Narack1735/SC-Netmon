@@ -59,6 +59,9 @@ environment.
   when you're too low and too fast.
 - **Shields and hull**: the shield ring is drawn as you see it in game (front at the top, rear at
   the bottom, left and right at the sides), plus a power panel, warning lights and fuel strips.
+- **Turret view**: in a turret the centre of the window switches to your guns: how many are ready,
+  each weapon's state, decoys and noise, light amplification, the threat level and the ship's
+  shields, hull and warning lights. The picture is the same turret on every ship.
 - **Quantum**: destination, ETA, spool, master mode, plus a trip log (distance, flights, jumps).
 - **Resources here**: what the harvestable map lists where you are (ship mining, hand mining,
   salvage), with the best refinery for each ore. **Map** opens the map at that place in its own
@@ -73,20 +76,24 @@ environment.
 ![The session summary](docs/images/session-summary.png)
 - **Auto size**: the window fits its height to the panels.
 
+<img src="docs/images/turret-view.png" alt="The turret view during a missile warning" width="420">
+
 > Location, contracts, quantum, shields, master mode and performance come from the game's
 > **5.0** telemetry. On LIVE 4.10 those panels stay empty or are worked out from other data.
 
 ### Harvestable resource map
 
 A 3D map of the Stanton, Pyro and Nyx systems showing **what can be harvested where**: every
-planet, moon, asteroid belt, Lagrange point, mining base and station, with its resources. It
-opens in Star-Panel's own map window.
+planet, moon, asteroid belt, Lagrange point, mining base and station, with its resources. Planets
+and moons show their real surface colours and stations their in-game shapes, both built from the
+game's files. It opens in Star-Panel's own map window.
 
-![The harvestable map at Daymar](docs/images/harvestable-map.png)
+![The harvestable map at Hurston](docs/images/harvestable-map.png)
 
 - Each place lists its resources by how you'd gather them: **ship mining**, **ground vehicle
   mining**, **hand mining**, **plants and surface items**, and **salvage**. Each comes with its
   share of the rocks or deposits there.
+- Nyx I's ship-mining shares (marked ≈) are estimates worked out from the planet's own maps.
 - **Find a resource** searches every system at once and shows where it can be found.
 - Clicking a refinery station shows its bonuses for each ore, from the same data as the
   Refinery calculator.
@@ -405,7 +412,8 @@ it must also be under GPL-3.0 with its source available. It comes with no warran
 
 The licence covers Star-Panel's own code and files. These keep their own terms:
 
-- Star Citizen names, game data and trademarks belong to Cloud Imperium Games.
+- Star Citizen names, game data and trademarks belong to Cloud Imperium Games. So do the planet
+  textures and station models on the map and the turret picture, which are made from game files.
 - Ship pictures by Star-Destroyer (scorg.tools) are used with permission and aren't covered by
   the GPL.
 - The "Alba" voice is CC BY 4.0 (see [Credits](#credits)).
