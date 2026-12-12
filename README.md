@@ -128,7 +128,7 @@ Every crafting blueprint you've been rewarded, kept for good. The **Blueprints**
 - **Receivable only** (the default) limits the lists to blueprints the game actually rewards.
 - **Export / import** your list as JSON, to move it to another PC or keep a backup.
 
-The catalog (about 1,700 blueprints, 852 receivable) is generated from the game's data files, so
+The catalog (about 1,700 blueprints, 857 receivable) is generated from the game's data files, so
 new blueprints are known as soon as the data is regenerated for a patch.
 
 #### Which missions give a blueprint
